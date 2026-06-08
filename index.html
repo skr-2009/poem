@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>poemgram | 日常にまぎれる詩</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark">p</span>
+      <div>
+        <h1>poemgram</h1>
+        <p>写真を見ていたら、詩に会った。</p>
+      </div>
+    </div>
+
+    <div class="header-actions" aria-label="表示と投稿の操作">
+      <div class="view-toggle" role="group" aria-label="表示モード">
+        <button class="toggle-button is-active" type="button" data-view="photo">写真＋詩</button>
+        <button class="toggle-button" type="button" data-view="poem">詩のみ</button>
+      </div>
+      <button class="today-button" type="button" id="randomButton">今日の一篇</button>
+    </div>
+  </header>
+
+  <main class="feed" id="feed" aria-live="polite"></main>
+
+  <template id="postTemplate">
+    <article class="post">
+      <div class="post-image-wrap">
+        <img class="post-image" alt="">
+      </div>
+
+      <div class="post-body">
+        <div class="post-actions">
+          <button class="heart-button" type="button" aria-label="お気に入りに追加">
+            <span aria-hidden="true">♡</span>
+          </button>
+          <span class="like-count"></span>
+        </div>
+
+        <p class="author-line">
+          <strong class="author"></strong>
+          <span class="theme"></span>
+        </p>
+
+        <p class="poem"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

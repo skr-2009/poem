@@ -1,0 +1,320 @@
+/* 全体は白基調にして、写真と短い詩が自然に目へ入る余白を作る。 */
+:root {
+  --text: #151515;
+  --muted: #777777;
+  --line: #e8e8e8;
+  --soft: #f7f7f7;
+  --accent: #ef476f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 14px 14px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #222222;
+  border-radius: 12px;
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  font-style: italic;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.brand p {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.view-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.toggle-button,
+.today-button {
+  min-height: 40px;
+  border: 0;
+  cursor: pointer;
+}
+
+.toggle-button {
+  padding: 0 12px;
+  background: transparent;
+  color: #555555;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.toggle-button.is-active {
+  background: #151515;
+  color: #ffffff;
+}
+
+.today-button {
+  flex: 0 0 auto;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #151515;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.feed {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 12px 10px 48px;
+  background: #f4f4f4;
+}
+
+.post {
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  scroll-margin-top: 130px;
+}
+
+.post::before {
+  content: "写真＋詩";
+  display: block;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+  color: #666666;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.post-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ececec, #d7e1e8);
+}
+
+.post-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.post-body {
+  border-top: 1px solid var(--line);
+  padding: 12px 14px 22px;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+}
+
+.heart-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -4px;
+  border: 1px solid #dddddd;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 1.65rem;
+  line-height: 1;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.heart-button:hover,
+.heart-button:focus-visible {
+  border-color: #cfcfcf;
+  background: #fafafa;
+  transform: translateY(-1px);
+}
+
+.heart-button:active {
+  transform: scale(0.94);
+}
+
+.heart-button.is-favorite {
+  border-color: rgba(239, 71, 111, 0.32);
+  background: rgba(239, 71, 111, 0.1);
+  color: var(--accent);
+}
+
+.heart-button span {
+  display: block;
+  transform: translateY(-1px);
+}
+
+.heart-button.is-favorite span,
+.heart-button.just-liked span {
+  animation: heart-pop 260ms ease-out;
+}
+
+.like-count {
+  font-size: 0.87rem;
+  font-weight: 800;
+}
+
+.author-line {
+  margin: 2px 0 8px;
+  font-size: 0.94rem;
+}
+
+.author {
+  margin-right: 7px;
+}
+
+.theme {
+  color: var(--muted);
+}
+
+.poem {
+  margin: 0;
+  white-space: pre-line;
+  color: #222222;
+  font-size: 1.02rem;
+  line-height: 1.95;
+  letter-spacing: 0;
+}
+
+/* 詩のみモードでは、写真を消して投稿カードを読み物として軽く見せる。 */
+body.poem-only .post {
+  margin: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 134px;
+}
+
+body.poem-only .post::before {
+  content: "詩のみ";
+}
+
+body.poem-only .post-image-wrap {
+  display: none;
+}
+
+body.poem-only .post-body {
+  padding: 20px 18px 24px;
+}
+
+body.poem-only .poem {
+  font-size: 1.12rem;
+}
+
+@media (min-width: 720px) {
+  .app-header,
+  .feed {
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  .post {
+    background: #ffffff;
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: translateY(-1px) scale(0.82);
+  }
+
+  70% {
+    transform: translateY(-1px) scale(1.18);
+  }
+
+  100% {
+    transform: translateY(-1px) scale(1);
+  }
+}
+
+@media (max-width: 390px) {
+  .app-header {
+    padding-inline: 10px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .toggle-button,
+  .today-button {
+    min-height: 38px;
+    font-size: 0.76rem;
+  }
+
+  .today-button {
+    padding-inline: 11px;
+  }
+}
